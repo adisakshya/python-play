@@ -1,5 +1,5 @@
-# Load mixer and exit functions
-from pygame import mixer 
+# Load mixer, time and exit functions
+from pygame import mixer, time
 from sys import exit
 
 def play_it(path):
@@ -9,8 +9,11 @@ def play_it(path):
 		mixer.music.load(path)
 		mixer.music.play()
 		print('Press Ctrl+C to stop')
-		while True:
-			pass
+
+		# Wait for the track to finish without keeping the CPU busy
+		clock = time.Clock()
+		while mixer.music.get_busy():
+			clock.tick(10)
 
 	# Ctrl+C to stop playing
 	except KeyboardInterrupt:
